@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -ldflags "-s -w -X main.version=${VERSION}" \
       -o /out/latency_exporter .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache bash tzdata \
  && addgroup -S -g 10001 latency \
  && adduser -S -D -H -u 10001 -G latency -s /sbin/nologin latency
